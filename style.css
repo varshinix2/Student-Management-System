@@ -1,0 +1,387 @@
+/* ==============================
+   GLOBAL SETTINGS
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f3f6fb;
+    color: #263247;
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==============================
+   HEADER
+============================== */
+
+.header {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #dbeafe;
+    font-size: 15px;
+}
+
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+.container,
+.roadmap-container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.panel,
+.roadmap-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+
+.panel h2,
+.roadmap-panel h2 {
+    color: #1e3a8a;
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+
+/* ==============================
+   FORM GRID
+============================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.form-grid input,
+.form-grid select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d5dce8;
+    border-radius: 8px;
+    background: #ffffff;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button,
+.add-button {
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.add-button {
+    background: #2563eb;
+    color: white;
+}
+
+.add-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.reset-button {
+    display: inline-block;
+    background: #64748b;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+}
+
+.reset-button:hover {
+    background: #475569;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+
+/* ==============================
+   STUDENT TABLE
+============================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+table th {
+    background: #1e40af;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+table td {
+    padding: 13px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+table tr:hover td {
+    background: #f8faff;
+}
+
+table td a {
+    display: inline-block;
+    margin: 3px;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+table td button {
+    background: #dc2626;
+    color: white;
+    padding: 7px 11px;
+}
+
+table td button:hover {
+    background: #b91c1c;
+}
+
+
+/* ==============================
+   ROADMAP
+============================== */
+
+.roadmap-container {
+    max-width: 1100px;
+}
+
+.roadmap-panel {
+    padding: 25px;
+}
+
+.roadmap-panel ul {
+    padding-left: 25px;
+}
+
+.roadmap-panel li {
+    margin: 10px 0;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.filter-grid select {
+    padding: 12px;
+    border: 1px solid #d5dce8;
+    border-radius: 8px;
+    background: white;
+}
+
+.filter-grid button {
+    background: #2563eb;
+    color: white;
+}
+
+.filter-grid button:hover {
+    background: #1d4ed8;
+}
+
+.topic-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 15px 0;
+    transition: 0.2s;
+}
+
+.topic-card:hover {
+    border-color: #93b4f5;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.topic-card h3 {
+    color: #1e3a8a;
+    margin-bottom: 6px;
+}
+
+.topic-card p {
+    color: #64748b;
+}
+
+.topic-card.completed {
+    background: #ecfdf3;
+    border-color: #86d5a0;
+}
+
+.topic-card.completed h3 {
+    color: #166534;
+}
+
+.topic-action button {
+    background: #2563eb;
+    color: white;
+    white-space: nowrap;
+}
+
+.topic-card.completed .topic-action button {
+    background: #198754;
+}
+
+.progress-track {
+    height: 12px;
+    width: 100%;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #16a34a;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.back-link {
+    display: inline-block;
+    color: #2563eb;
+    font-weight: 600;
+    margin: 10px 0 25px;
+}
+
+
+/* ==============================
+   FLASH MESSAGES
+============================== */
+
+.flash-message {
+    background: #e0f2fe;
+    color: #075985;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    background: #172554;
+    color: #dbeafe;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 700px) {
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .container,
+    .roadmap-container {
+        width: 95%;
+        margin: 18px auto;
+    }
+
+    .panel,
+    .roadmap-panel {
+        padding: 17px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topic-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .topic-action {
+        width: 100%;
+    }
+
+    .topic-action button {
+        width: 100%;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .actions button,
+    .actions a {
+        text-align: center;
+    }
+}
