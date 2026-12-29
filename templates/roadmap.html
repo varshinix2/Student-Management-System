@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Roadmap</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .roadmap-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .roadmap-panel {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .filter-grid select,
+        .filter-grid button {
+            padding: 12px;
+            border-radius: 7px;
+            border: 1px solid #ccc;
+            width: 100%;
+        }
+
+        .topic-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .topic-card.completed {
+            background: #e9f8ee;
+            border-color: #8ac99b;
+        }
+
+        .topic-card h3 {
+            margin: 0 0 8px;
+        }
+
+        .topic-card p {
+            margin: 0;
+            color: #555;
+        }
+
+        .progress-track {
+            background: #e5e5e5;
+            height: 12px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            background: #28a745;
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .topic-action button {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            background: #2563eb;
+            color: white;
+        }
+
+        .completed .topic-action button {
+            background: #198754;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .topic-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <h1>📚 Learning Roadmap</h1>
+    <p>Learn programming step by step</p>
+</header>
+
+<main class="roadmap-container">
+
+    <section class="roadmap-panel">
+        <h2>Choose Your Learning Path</h2>
+
+        <form method="GET" action="{{ url_for('roadmap') }}">
+            <div class="filter-grid">
+
+                <select name="language">
+                    {% for language in languages %}
+                    <option value="{{ language }}"
+                        {% if selected_language == language %}selected{% endif %}>
+                        {{ language }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <select name="year">
+                    {% for year in years %}
+                    <option value="{{ year }}"
+                        {% if selected_year == year %}selected{% endif %}>
+                        {{ year }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                {% if student_id %}
+                <input type="hidden" name="student_id" value="{{ student_id }}">
+                {% endif %}
+
+                <button type="submit">Show Roadmap</button>
+
+            </div>
+        </form>
+    </section>
+
+
+    <section class="roadmap-panel">
+        <h2>🎯 {{ selected_year }} Study Plan</h2>
+
+        <ul>
+            {% for item in year_plan %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+
+    <section class="roadmap-panel">
+        <h2>💻 {{ selected_language }} Roadmap</h2>
+
+        {% if student %}
+            <p>Student: <strong>{{ student.name }}</strong></p>
+            <p>Roll Number: {{ student.roll }}</p>
+        {% else %}
+            <p>Viewing roadmap without student progress tracking.</p>
+        {% endif %}
+
+        <p>
+            Completed: {{ completed_count }} / {{ topics|length }} topics
+        </p>
+
+        {% set progress = (completed_count / (topics|length) * 100) if topics|length else 0 %}
+
+        <div class="progress-track">
+            <div class="progress-fill"
+                 style="width: {{ progress }}%;">
+            </div>
+        </div>
+
+        {% for topic in topics %}
+
+        <div class="topic-card {% if topic.completed %}completed{% endif %}">
+
+            <div>
+                <h3>
+                    {% if topic.completed %}✅{% else %}📖{% endif %}
+                    {{ loop.index }}. {{ topic.title }}
+                </h3>
+
+                <p>{{ topic.description }}</p>
+
+                {% if topic.completed %}
+                    <small>Completed</small>
+                {% else %}
+                    <small>Not completed yet</small>
+                {% endif %}
+            </div>
+
+            {% if student_id %}
+            <div class="topic-action">
+                <form method="POST"
+                      action="{{ url_for('update_roadmap_progress') }}">
+
+                    <input type="hidden" name="student_id"
+                           value="{{ student_id }}">
+
+                    <input type="hidden" name="language"
+                           value="{{ selected_language }}">
+
+                    <input type="hidden" name="year"
+                           value="{{ selected_year }}">
+
+                    <input type="hidden" name="topic"
+                           value="{{ topic.title }}">
+
+                    {% if topic.completed %}
+                        <input type="hidden" name="completed" value="0">
+                        <button type="submit">Mark Incomplete</button>
+                    {% else %}
+                        <input type="hidden" name="completed" value="1">
+                        <button type="submit">Mark Complete</button>
+                    {% endif %}
+
+                </form>
+            </div>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+    <a class="back-link" href="{{ url_for('home') }}">
+        ← Back to Dashboard
+    </a>
+
+</main>
+
+<footer>
+    <p>Student Management System</p>
+</footer>
+
+</body>
+</html>
