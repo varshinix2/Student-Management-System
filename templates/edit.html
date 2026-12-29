@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <h1>✏️ Edit Student Details</h1>
+    <p>Update Student Information</p>
+</header>
+
+<main class="container">
+<section class="panel">
+
+<form method="POST">
+
+    <h2>Personal Details</h2>
+
+    <div class="form-grid">
+        <input name="name" value="{{ student.name or '' }}" placeholder="Student Name" required>
+        <input name="roll" value="{{ student.roll or '' }}" placeholder="Roll Number" required>
+        <input type="email" name="email" value="{{ student.email or '' }}" placeholder="Email">
+
+        <select name="gender">
+            <option value="">Select Gender</option>
+            {% for g in ['Male', 'Female', 'Other', 'Prefer not to say'] %}
+            <option value="{{ g }}" {% if student.gender == g %}selected{% endif %}>{{ g }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="blood_group">
+            <option value="">Blood Group</option>
+            {% for b in ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'] %}
+            <option value="{{ b }}" {% if student.blood_group == b %}selected{% endif %}>{{ b }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <h2>Academic Details</h2>
+
+    <div class="form-grid">
+        <input name="class_name" value="{{ student.class_name or '' }}" placeholder="Course / Class" required>
+
+        <select name="specialization">
+            <option value="">Specialization</option>
+            {% for s in ['CSE', 'IT', 'AI & DS', 'AI & ML', 'ECE', 'EEE', 'Mechanical', 'Civil', 'Other'] %}
+            <option value="{{ s }}" {% if student.specialization == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="year">
+            <option value="">Select Year</option>
+            {% for y in ['1st Year', '2nd Year', '3rd Year', '4th Year'] %}
+            <option value="{{ y }}" {% if student.year == y %}selected{% endif %}>{{ y }}</option>
+            {% endfor %}
+        </select>
+
+        <input name="section" value="{{ student.section or '' }}" placeholder="Section">
+
+        <select name="semester">
+            <option value="">Current Semester</option>
+            {% for i in range(1, 9) %}
+            <option value="{{ i }}" {% if student.semester|string == i|string %}selected{% endif %}>Semester {{ i }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <h2>Semester Marks</h2>
+
+    <div class="form-grid">
+        {% for i in range(1, 9) %}
+        <input
+            type="number"
+            name="sem{{ i }}_marks"
+            value="{{ student['sem' ~ i ~ '_marks'] if student['sem' ~ i ~ '_marks'] is not none else '' }}"
+            placeholder="Semester {{ i }} Marks"
+            min="0"
+            max="100"
+            step="0.01">
+        {% endfor %}
+    </div>
+
+    <h2>Parent Details</h2>
+
+    <div class="form-grid">
+        <input name="father_name" value="{{ student.father_name or '' }}" placeholder="Father Name">
+        <input name="mother_name" value="{{ student.mother_name or '' }}" placeholder="Mother Name">
+        <input name="parent_phone" value="{{ student.parent_phone or '' }}" placeholder="Parent Phone Number">
+    </div>
+
+    <div class="actions">
+        <button type="submit" class="add-button">Save Changes</button>
+        <a href="{{ url_for('home') }}" class="reset-button">Cancel</a>
+    </div>
+
+</form>
+
+</section>
+</main>
+
+<footer>
+    <p>Student Management System</p>
+</footer>
+
+</body>
+</html>
